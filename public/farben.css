@@ -1,0 +1,23 @@
+/* Farbwelten der Fuchs-Familie (Werte wie EinkaufsFuchs). */
+:root {
+  color-scheme: light;
+  --grund: #f8f7ff; --flaeche: #ffffff; --flaeche-2: #f3f0fe; --rand: #ddd7f5;
+  --text: #1e2448; --leise: #566085; --petrol: #0f766e; --auf-petrol: #ffffff;
+  --verlauf: linear-gradient(120deg, #0f766e 0%, #2563eb 52%, #7c3aed 100%);
+  --schatten: 0 10px 28px rgba(99, 91, 255, 0.08), 0 2px 8px rgba(30, 36, 72, 0.05);
+  --gut: #0f766e; --mittel: #92500a; --grob: #b42318;
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --grund: #0b0a1a; --flaeche: #17152f; --flaeche-2: #221f45; --rand: #393566;
+  --text: #f1f5f9; --leise: #b3afd4; --petrol: #2dd4bf; --auf-petrol: #062124;
+  --schatten: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --gut: #2dd4bf; --mittel: #fbbf24; --grob: #f87171;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--grund); color: var(--text); line-height: 1.5;
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--petrol); }
+main, footer, .kopf { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }

@@ -1,0 +1,86 @@
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.25rem; line-height: 1.2; }
+h2 { font-size: 1.125rem; }
+h3 { font-size: 1rem; }
+
+.kopf { display: flex; align-items: center; gap: 0.75rem; padding-block: calc(0.75rem + env(safe-area-inset-top)) 0.75rem; }
+.kopf p { color: var(--leise); }
+#fuchs { width: 48px; height: 48px; padding: 0; border: 0; background: none; border-radius: 12px; cursor: pointer; }
+#fuchs svg { display: block; width: 100%; height: 100%; }
+.kopfform { transform-origin: 50px 60px; }
+.neigt .kopfform { animation: neigen 1.2s ease-in-out; }
+@keyframes neigen { 35% { transform: rotate(-11deg); } 70% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .neigt .kopfform { animation: none; } }
+
+main { display: grid; gap: 1rem; }
+.einleitung { font-size: 1.0625rem; max-width: 40rem; }
+.karte { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 16px; padding: 1rem; box-shadow: var(--schatten); }
+.hinweis { border-color: var(--mittel); }
+.proben { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.proben .karte { display: flex; flex-direction: column; gap: 0.5rem; }
+.proben p { color: var(--leise); flex: 1; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.haupt, .zweit { min-height: 48px; border-radius: 12px; padding: 0.5rem 1rem; font-weight: 600; }
+.haupt { border: 0; background: var(--petrol); color: var(--auf-petrol); }
+.haupt:disabled { background: var(--flaeche-2); color: var(--leise); cursor: default; }
+.zweit { border: 1px solid var(--rand); background: var(--flaeche); width: 100%; }
+.leise { border: 0; background: none; color: var(--leise); min-height: 44px; padding: 0 0.5rem; }
+
+summary { font-weight: 600; cursor: pointer; min-height: 28px; }
+details ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+
+#ergebnisse, #liste { display: grid; gap: 0.75rem; }
+.bilanz .gross { display: block; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bilanz span { color: var(--leise); }
+.messung header { display: flex; justify-content: space-between; align-items: center; }
+.umriss { display: block; width: 100%; max-width: 15rem; margin: 0 auto 0.5rem; }
+.umriss polygon { fill: var(--flaeche-2); stroke: var(--petrol); stroke-width: 3; stroke-linejoin: round; }
+.umriss circle { fill: var(--petrol); }
+.umriss text { fill: var(--auf-petrol); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.zeile {
+  display: grid; grid-template-columns: 4rem 1fr 6.25rem 4.75rem; gap: 0.5rem; align-items: center;
+  padding: 0.375rem 0; border-top: 1px solid var(--rand); font-variant-numeric: tabular-nums;
+}
+.wert, .diff { text-align: right; white-space: nowrap; }
+.wert { font-weight: 600; }
+.zeile input {
+  width: 100%; min-height: 44px; font: inherit; text-align: right; color: var(--text);
+  background: var(--flaeche-2); border: 1px solid var(--rand); border-radius: 10px; padding: 0 0.5rem;
+}
+.zeile input::placeholder { color: var(--leise); opacity: 1; }
+.zeile input[aria-invalid="true"] { border-color: var(--grob); }
+.diff { font-weight: 600; }
+.diff[data-stufe="gut"] { color: var(--gut); }
+.diff[data-stufe="mittel"] { color: var(--mittel); }
+.diff[data-stufe="grob"] { color: var(--grob); }
+.klein, footer { color: var(--leise); font-size: 0.875rem; }
+.klein { margin-top: 0.5rem; }
+#bericht { width: 100%; font: 0.8125rem/1.4 ui-monospace, monospace; }
+footer { padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); }
+
+#meldung {
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 2rem); padding: 0.75rem 1rem; border-radius: 12px;
+  background: var(--text); color: var(--grund); z-index: 5;
+}
+
+/* Über dem Kamerabild. Feste Farben, weil der Hintergrund die echte Wohnung ist. */
+#aufnahme { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; color: #fff; pointer-events: none; }
+.ar-oben { margin: calc(0.75rem + env(safe-area-inset-top)) 0.75rem 0; padding: 0.75rem 1rem; border-radius: 16px; background: rgba(11, 10, 26, 0.78); }
+#ar-hinweis { font-size: 1.125rem; font-weight: 600; }
+#ar-tipp { min-height: 1.5em; color: #fcd9b6; }
+#ar-laenge {
+  position: absolute; top: calc(50% + 2.25rem); left: 50%; transform: translateX(-50%);
+  padding: 0.25rem 0.75rem; border-radius: 999px; background: rgba(11, 10, 26, 0.78);
+  font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+#ar-laenge:empty { display: none; }
+.ar-unten { display: grid; gap: 0.625rem; padding: 0.75rem 0.75rem calc(1rem + env(safe-area-inset-bottom)); }
+.ar-unten button { pointer-events: auto; min-height: 48px; border: 0; border-radius: 14px; background: rgba(11, 10, 26, 0.78); color: #fff; font-weight: 600; }
+.ar-unten #ar-setzen { min-height: 68px; font-size: 1.25rem; background: #0f766e; }
+.ar-unten #ar-setzen:disabled { background: rgba(60, 60, 80, 0.85); color: #c9c9d6; }
+.ar-unten button:disabled { color: #a5a5b5; }
+.ar-klein { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de" data-theme="pastel">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d9488" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="EinrichtungsFuchs Messtest: Räume und Möbel mit der Handykamera messen. Ohne Konto, alles bleibt auf dem Gerät." />
+    <link rel="stylesheet" href="/farben.css" />
+    <link rel="icon" href="/icons/einrichtungsfuchs.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>EinrichtungsFuchs – Messtest</title>
+    <script src="/theme-boot.js"></script>
+  </head>
+  <body>
+    <header class="kopf">
+      <button id="fuchs" type="button" aria-label="Farbwelt wechseln">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0d9488" /><g class="kopfform"><path d="M26 22 L40 40 L24 46 Z" fill="#f97316"/><path d="M74 22 L60 40 L76 46 Z" fill="#f97316"/><path d="M29 26 L38 38 L28 42 Z" fill="#7c2d12"/><path d="M71 26 L62 38 L72 42 Z" fill="#7c2d12"/><path d="M50 32 C64 32 76 42 76 54 C76 66 64 80 50 80 C36 80 24 66 24 54 C24 42 36 32 50 32 Z" fill="#f97316"/><path d="M30 52 C30 62 38 74 50 78 C42 78 28 68 27 56 Z" fill="#ffedd5"/><path d="M70 52 C70 62 62 74 50 78 C58 78 72 68 73 56 Z" fill="#ffedd5"/><path d="M50 58 C55 58 59 62 59 66 C59 72 54 77 50 77 C46 77 41 72 41 66 C41 62 45 58 50 58 Z" fill="#ffedd5"/><circle cx="50" cy="66" r="4.2" fill="#431407"/><circle cx="39" cy="52" r="3.4" fill="#431407"/><circle cx="61" cy="52" r="3.4" fill="#431407"/><g fill="#ffffff" opacity="0.95"><path d="M42 15 V11 A4 4 0 0 1 46 7 H54 A4 4 0 0 1 58 11 V15 A4.5 4.5 0 0 0 56 18 H44 A4.5 4.5 0 0 0 42 15 Z"/><path d="M36 17.5 A2.9 2.9 0 0 1 41.8 17.5 V20 H58.2 V17.5 A2.9 2.9 0 0 1 64 17.5 V25 H36 Z"/><rect x="38.5" y="25.6" width="3" height="3" rx="1"/><rect x="58.5" y="25.6" width="3" height="3" rx="1"/></g></g></svg>
+      </button>
+      <div>
+        <h1>EinrichtungsFuchs</h1>
+        <p>Messtest</p>
+      </div>
+    </header>
+
+    <main>
+      <p class="einleitung">Wie genau misst dein Handy? Miss mit der Kamera und vergleiche mit dem Zollstock.</p>
+      <p id="ohne-kamera" class="karte hinweis" hidden></p>
+
+      <section class="proben" aria-label="Proben">
+        <article class="karte">
+          <h2>1 · Zollstock</h2>
+          <p>Lege ihn ausgeklappt auf den Boden und tippe beide Enden an.</p>
+          <button class="haupt" type="button" data-art="strecke" disabled>Zollstock messen</button>
+        </article>
+        <article class="karte">
+          <h2>2 · Raum</h2>
+          <p>Gehe reihum zu jeder Ecke und tippe sie unten am Boden an.</p>
+          <button class="haupt" type="button" data-art="raum" disabled>Raum messen</button>
+        </article>
+        <article class="karte">
+          <h2>3 · Möbel</h2>
+          <p>Drei Ecken am Boden, dann die Oberkante. Am besten ein Schrank oder Regal.</p>
+          <button class="haupt" type="button" data-art="moebel" disabled>Möbel messen</button>
+        </article>
+      </section>
+
+      <details class="karte">
+        <summary>So wird es genau</summary>
+        <ul>
+          <li>Licht an. Im Dunkeln findet das Handy keinen Halt.</li>
+          <li>Stell dich 1 bis 2 Meter vor die Ecke und halte das Handy schräg nach unten.</li>
+          <li>Kurz ruhig halten, dann tippen.</li>
+          <li>Zwischen den Ecken langsam gehen und die Kamera nicht verdecken.</li>
+          <li>Steht etwas vor der Ecke, ziele dorthin, wo sie am Boden wäre.</li>
+        </ul>
+      </details>
+
+      <section id="ergebnisse" hidden>
+        <h2>Vergleich</h2>
+        <div id="bilanz" class="karte bilanz" aria-live="polite"></div>
+        <div id="liste"></div>
+        <button id="teilen" class="zweit" type="button">Bericht kopieren</button>
+        <textarea id="bericht" readonly hidden rows="10" aria-label="Bericht"></textarea>
+      </section>
+    </main>
+
+    <footer>
+      <p>Kein Konto, keine Cloud. Gespeichert werden nur Punkte und Maße, und nur auf diesem Gerät.</p>
+      <p><a href="/datenschutz.html">Datenschutz</a> · <a href="https://gunterstruck.github.io/impressum.html">Impressum</a></p>
+    </footer>
+
+    <div id="aufnahme" hidden>
+      <div class="ar-oben">
+        <p id="ar-hinweis" aria-live="polite"></p>
+        <p id="ar-tipp"></p>
+      </div>
+      <p id="ar-laenge"></p>
+      <div class="ar-unten">
+        <button id="ar-schliessen" type="button" hidden>Alle Ecken gesetzt</button>
+        <button id="ar-setzen" type="button">Punkt setzen</button>
+        <div class="ar-klein">
+          <button id="ar-zurueck" type="button">Zurück</button>
+          <button id="ar-beenden" type="button">Beenden</button>
+        </div>
+      </div>
+    </div>
+    <p id="meldung" role="status" hidden></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
